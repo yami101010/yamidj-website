@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAMI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-black: #0A0A0A;
+      --brand-dark: #141414;
+      --brand-charcoal: #1C1C1C;
+      --brand-surface: #242424;
+      --brand-gold: #C8A96E;
+      --brand-gold-light: #DBBF8A;
+      --brand-cream: #EAE6E0;
+      --brand-muted: #8A857E;
+      --brand-border: #2A2A2A;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      background-color: var(--brand-black);
+      color: var(--brand-cream);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--brand-gold); color: var(--brand-black); }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 72rem; margin-left: auto; margin-right: auto; padding-left: 1.5rem; padding-right: 1.5rem; }
+    /* Nav */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--brand-border);
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(12px);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    nav .logo { height: 3rem; width: auto; display: block; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 1.5rem; }
+    nav a { font-size: 0.875rem; letter-spacing: 0.05em; color: var(--brand-muted); transition: color 0.2s; }
+    nav a:hover { color: var(--brand-cream); }
+    nav a.active { color: var(--brand-gold); }
+    nav a.book { border: 1px solid var(--brand-gold); color: var(--brand-gold); padding: 0.5rem 1.25rem; border-radius: 6px; }
+    nav a.book:hover { background: var(--brand-gold); color: var(--brand-black); }
+    /* Main */
+    main { padding-top: 73px; min-height: 100vh; }
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('public/photos/hero-bg.jpg') center/cover no-repeat;
+    }
+    .hero-overlay { position: absolute; inset: 0; background: rgba(10,10,10,0.7); }
+    .hero-inner { position: relative; z-index: 10; }
+    .hero-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(234,230,224,0.6); margin-bottom: 1.5rem; }
+    .hero-logo { height: 8rem; width: auto; max-width: 480px; margin: 0 auto; }
+    .hero-location { margin-top: 1rem; font-size: 0.875rem; letter-spacing: 0.2em; color: rgba(234,230,224,0.5); }
+    .hero-desc { margin-top: 2rem; max-width: 36rem; margin-left: auto; margin-right: auto; font-size: 1rem; line-height: 1.6; color: rgba(234,230,224,0.8); }
+    .hero-btns { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; align-items: center; }
+    .btn-primary { background: var(--brand-gold); color: var(--brand-black); padding: 0.75rem 2rem; border-radius: 6px; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--brand-gold-light); }
+    .btn-secondary { border: 1px solid rgba(234,230,224,0.2); color: rgba(234,230,224,0.7); padding: 0.75rem 2rem; border-radius: 6px; font-size: 0.875rem; letter-spacing: 0.05em; transition: border-color 0.2s, color 0.2s; }
+    .btn-secondary:hover { border-color: var(--brand-gold); color: var(--brand-cream); }
+    /* Sections */
+    section { padding: 4rem 1.5rem; }
+    @media (min-width: 640px) { section { padding-top: 5rem; padding-bottom: 5rem; } }
+    .section-tag { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase; color: var(--brand-gold); margin-bottom: 0.75rem; }
+    .section-title { font-size: 1.875rem; font-weight: 700; letter-spacing: -0.02em; color: var(--brand-cream); margin: 0; }
+    @media (min-width: 640px) { .section-title { font-size: 2.25rem; } }
+    .about-grid { display: grid; gap: 2rem; }
+    @media (min-width: 1024px) { .about-grid { grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 72rem; margin: 0 auto; } }
+    .about-text .section-title { margin-top: 0; }
+    .about-text p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.7; color: rgba(234,230,224,0.75); }
+    @media (min-width: 640px) { .about-text p { font-size: 1rem; } }
+    .about-photo { aspect-ratio: 4/5; border-radius: 8px; overflow: hidden; background: var(--brand-charcoal); }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; max-width: 72rem; margin: 0 auto; text-align: center; justify-items: center; }
+    @media (min-width: 640px) { .stats-grid { gap: 2rem 3rem; } }
+    .stats-grid .value { font-size: 1.5rem; font-weight: 700; color: var(--brand-gold); }
+    @media (min-width: 640px) { .stats-grid .value { font-size: 1.875rem; } }
+    .stats-grid .label { margin-top: 0.25rem; font-size: 0.75rem; letter-spacing: 0.05em; color: var(--brand-muted); }
+    @media (min-width: 640px) { .stats-grid .label { font-size: 0.875rem; } }
+    .genres { text-align: center; }
+    .genres .section-title { margin-top: 0; }
+    .genres-desc { margin-top: 1rem; max-width: 32rem; margin-left: auto; margin-right: auto; font-size: 0.875rem; color: var(--brand-muted); }
+    .genres-wrap { margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .genre-tag { border: 1px solid var(--brand-border); color: rgba(234,230,224,0.7); padding: 0.5rem 1rem; border-radius: 9999px; font-size: 0.75rem; letter-spacing: 0.05em; }
+    @media (min-width: 640px) { .genre-tag { font-size: 0.875rem; } }
+    .genre-tag:hover { border-color: var(--brand-gold); color: var(--brand-cream); }
+    .venues-grid { display: grid; gap: 2rem; max-width: 72rem; margin: 2rem auto 0; }
+    @media (min-width: 640px) { .venues-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1024px) { .venues-grid { grid-template-columns: repeat(4, 1fr); } }
+    .venues-grid h3 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-muted); margin-bottom: 0.75rem; }
+    .venues-grid ul { list-style: none; margin: 0; padding: 0; }
+    .venues-grid li { border-left: 2px solid var(--brand-border); padding-left: 0.75rem; margin-bottom: 0.5rem; font-size: 0.875rem; color: rgba(234,230,224,0.8); }
+    .venues-grid li:hover { border-color: var(--brand-gold); color: var(--brand-cream); }
+    /* Photo gallery — portfolio-style asymmetric grid */
+    .gallery-section { overflow: hidden; }
+    .gallery-grid {
+      display: grid;
+      gap: 0.75rem;
+      grid-template-columns: 1fr 1fr;
+      max-width: 72rem;
+      margin: 2rem auto 0;
+    }
+    @media (min-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .gallery-item {
+      aspect-ratio: 4/3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--brand-charcoal);
+    }
+    .gallery-item.span-2 { grid-column: span 2; }
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .bg-dark { background: var(--brand-dark); }
+    .border-t { border-top: 1px solid var(--brand-border); }
+    .cta-section { text-align: center; max-width: 42rem; margin: 0 auto; }
+    .cta-section .section-title { margin-top: 0; }
+    .cta-section p { margin-top: 1rem; font-size: 0.875rem; line-height: 1.6; color: var(--brand-muted); }
+    @media (min-width: 640px) { .cta-section p { font-size: 1rem; } }
+    .cta-section .btn-primary { margin-top: 2rem; display: inline-block; padding: 0.875rem 2.5rem; }
+    /* Footer */
+    footer { border-top: 1px solid var(--brand-border); background: var(--brand-dark); padding: 2rem 1.5rem; }
+    .footer-grid { display: grid; gap: 2rem; max-width: 72rem; margin: 0 auto; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    footer .logo { height: 4rem; width: auto; }
+    footer p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.6; color: var(--brand-muted); }
+    footer h4 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-muted); margin-bottom: 0.75rem; }
+    footer ul { list-style: none; margin: 0; padding: 0; }
+    footer ul a { font-size: 0.875rem; color: var(--brand-cream); transition: color 0.2s; }
+    footer ul a:hover { color: var(--brand-gold); }
+    .footer-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--brand-border); text-align: center; font-size: 0.75rem; color: var(--brand-muted); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a href="#" aria-label="YAMI DJ — Home"><img src="public/logo.png" alt="YAMI DJ" class="logo" /></a>
+      <ul>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+        <li><a href="#programs">Referrals</a></li>
+        <li><a href="#contact" class="book">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-tag">DJ & Event Producer</p>
+        <img src="public/logo.png" alt="YAMI" class="hero-logo" />
+        <p class="hero-location">Miami, FL</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Book Your Event</a>
+          <a href="#about" class="btn-secondary">View Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-t bg-dark">
+      <div class="about-grid wrap">
+        <div class="about-text">
+          <p class="section-tag">About</p>
+          <h2 class="section-title">Rooted in Miami's music scene</h2>
+          <p>With over 8 years of musical experience, YAMI is a versatile open-format DJ based in Miami, Florida. His dynamic repertoire covers enriched Latin genres from Reggaeton, Salsa, Merengue, and Bachata, to electrifying rhythms of House, Afro House, Disco House, and Tech House, as well as Hip Hop, Funk, Groove, among others.</p>
+          <p>As a residential DJ in Miami, YAMI is known throughout the city, ranging from locations around all of South Florida, as well as other countries such as Spain and Argentina.</p>
+          <p class="section-tag" style="margin-top: 2rem;">Why Choose YAMI?</p>
+          <h3 class="section-title" style="font-size: 1.5rem; margin-top: 0.25rem;">Why Choose YAMI?</h3>
+          <p>YAMI excels in providing an astonishing atmosphere at all events. With the use of his experience and degree, YAMI blends a diverse musical style helping create an experience like no other for his crowd. Equipped with state-of-the-art gear, he ensures high-quality sound at every event.</p>
+        </div>
+        <div class="about-photo">
+          <img src="public/photos/club-crowd.png" alt="YAMI DJing at a packed Miami venue" />
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="border-t">
+      <div class="wrap" style="text-align: center;">
+        <p class="section-tag">Portfolio</p>
+        <h2 class="section-title">Events &amp; venues</h2>
+      </div>
+      <div class="wrap gallery-section">
+        <p class="section-tag" style="margin-bottom: 2rem; text-align: left;">Recent Work</p>
+        <div class="gallery-grid">
+          <div class="gallery-item span-2"><img src="public/photos/yacht-exterior.png" alt="YAMI performing on a Pardo yacht at a boat show in South Florida" /></div>
+          <div class="gallery-item"><img src="public/photos/boat-show-night.png" alt="YAMI DJing on a yacht at night with Pioneer CDJ setup" /></div>
+          <div class="gallery-item"><img src="public/photos/formal-event.jpg" alt="YAMI in formal attire DJing a private gala in Miami" /></div>
+          <div class="gallery-item span-2"><img src="public/photos/boat-show-day.png" alt="YAMI performing a daytime set at the Miami Boat Show with ocean views" /></div>
+        </div>
+      </div>
+      <div class="wrap stats-grid" style="margin-top: 3rem;">
+        <div><p class="value">8+</p><p class="label">Years of Experience</p></div>
+        <div><p class="value">Open Format</p><p class="label">Any Genre, Any Crowd</p></div>
+        <div><p class="value">Full Setup</p><p class="label">Premium Sound & Lighting</p></div>
+      </div>
+    </section>
+
+    <section id="equipment" class="border-t bg-dark">
+      <div class="wrap genres">
+        <p class="section-tag">Sound</p>
+        <h2 class="section-title">Open format, every time</h2>
+        <p class="genres-desc">Music selection tailored to your event. Not a pre-built playlist — a live, curated set that moves with the room.</p>
+        <div class="genres-wrap">
+          <span class="genre-tag">Reggaeton</span>
+          <span class="genre-tag">Salsa</span>
+          <span class="genre-tag">Merengue</span>
+          <span class="genre-tag">Bachata</span>
+          <span class="genre-tag">House</span>
+          <span class="genre-tag">Afro House</span>
+          <span class="genre-tag">Disco House</span>
+          <span class="genre-tag">Tech House</span>
+          <span class="genre-tag">Hip Hop</span>
+          <span class="genre-tag">Funk</span>
+          <span class="genre-tag">Groove</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs" class="border-t">
+      <div class="wrap" style="text-align: center;">
+        <p class="section-tag">Track Record</p>
+        <h2 class="section-title">Select venues & events</h2>
+      </div>
+      <div class="wrap venues-grid">
+        <div>
+          <h3>Private Events</h3>
+          <ul>
+            <li>JW Marriott Marquis</li>
+            <li>Hollywood Beach Marriott</li>
+            <li>Ft. Lauderdale International Boat Show</li>
+            <li>Miami International Boat Show</li>
+            <li>Santander Bank Corporate Event</li>
+            <li>Barry University Doctorate Graduation Gala</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Clubs</h3>
+          <ul><li>El Patio</li><li>La Otra</li><li>Electric Lady</li></ul>
+        </div>
+        <div>
+          <h3>Restaurants</h3>
+          <ul><li>Maple & Ash</li><li>The Amalfi Llama</li><li>UMA Cantina</li></ul>
+        </div>
+        <div>
+          <h3>Dinner Parties</h3>
+          <ul><li>Habibi Miami</li><li>La Ferneteria</li><li>Casa Matilda</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="border-t bg-dark">
+      <div class="cta-section wrap">
+        <h2 class="section-title">Let's make your event happen</h2>
+        <p>Available for private events, boat parties, corporate functions, weddings, festivals, and more across South Florida. Full sound equipment included with every booking.</p>
+        <a href="#contact" class="btn-primary">Get in Touch</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid wrap">
+      <div>
+        <img src="public/logo.png" alt="YAMI DJ" class="logo" />
+        <p>DJ & Event Production company based in Miami, FL. Led by YAMI with a team of professional DJs. Over 8 years delivering premium sound for private events, boat parties, corporate functions, and more.</p>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#about">Portfolio</a></li>
+          <li><a href="#about">Equipment</a></li>
+          <li><a href="#about">Referrals & Programs</a></li>
+          <li><a href="#contact">Services & Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <ul>
+          <li><a href="mailto:YAMILYAMIL10@HOTMAIL.COM">yamilyamil10@hotmail.com</a></li>
+          <li><a href="https://www.instagram.com/yami_djs" target="_blank" rel="noopener noreferrer">@yami_djs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom wrap">&copy; <span id="year"></span> YAMI DJ. All rights reserved. Miami, FL.</div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
